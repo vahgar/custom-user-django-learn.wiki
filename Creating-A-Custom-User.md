@@ -24,3 +24,34 @@ Create your model as per requirement.
 
 We have Extended PermissionsMixin because it grants rights for user to Enter in default Admin Panel.
 
+Now we need to know about Managers in Django. As the name suggests they manage the models.
+Read About django's [BaseUserManager](https://github.com/django/django/blob/master/django/contrib/auth/base_user.py)
+
+We will extend BaseUserManager to fill up Our requirement. You can do this in models.py file before defining your CustomUser Model.
+
+    class NewUserManager(BaseUserManager):
+
+    use_in_migrations = True
+
+    def _create_user(self, email, password, **extra_fields):
+        """
+        Creates and saves a User with the given email and password.
+        """
+        if not email:
+            raise ValueError('The given email must be set')
+        email = self.normalize_email(email)
+        user = self.model(email=email, **extra_fields)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_user(self, email, password=None, **extra_fields):
+        extra_fields.setdefault('is_superuser', False)
+        return self._create_user(email, password, **extra_fields)
+
+    def create_superuser(self, email, password, **extra_fields):
+        extra_fields.setdefault('is_superuser', True)
+        if extra_fields.get('is_superuser') is not True:
+            raise ValueError('Superuser must have is_superuser=True.')
+        return self._create_user(email, password, **extra_fields)
+
