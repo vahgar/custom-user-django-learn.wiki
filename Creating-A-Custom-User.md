@@ -17,10 +17,10 @@ Create your model as per requirement.
 
     class CustomUser(AbstractBaseUser, PermissionsMixin):
 
-    email = models.EmailField(unique=True)
-    first_name = models.CharField(max_length=30 )
-    last_name = models.CharField(max_length=50, blank=True)
-    is_staff = models.BooleanField(default=True)
+        email = models.EmailField(unique=True)
+        first_name = models.CharField(max_length=30 )
+        last_name = models.CharField(max_length=50, blank=True)
+        is_staff = models.BooleanField(default=True)
 
 We have Extended PermissionsMixin because it grants rights for user to Enter in default Admin Panel.
 
@@ -63,10 +63,10 @@ Your CustomerUser will now look like:
     
     class BaseUSER(AbstractBaseUser, PermissionsMixin):
 
-    email = models.EmailField(unique=True)
-    first_name = models.CharField(max_length=50, null=True, blank=True)
-    last_name = models.CharField(max_length=50, null=True, blank=True)
-    is_active = models.BooleanField(default=True)
-    is_staff = models.BooleanField(default=True)
+        email = models.EmailField(unique=True)
+        first_name = models.CharField(max_length=50, null=True, blank=True)
+        last_name = models.CharField(max_length=50, null=True, blank=True)
+        is_active = models.BooleanField(default=True)
+        is_staff = models.BooleanField(default=True)
 
-    objects = NewUserManager()
+        objects = NewUserManager()
