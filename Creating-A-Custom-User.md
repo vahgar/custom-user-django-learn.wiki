@@ -21,3 +21,6 @@ Create your model as per requirement.
     first_name = models.CharField(max_length=30 )
     last_name = models.CharField(max_length=50, blank=True)
     is_staff = models.BooleanField(default=True)
+
+We have Extended PermissionsMixin because it grants rights for user to Enter in default Admin Panel.
+
