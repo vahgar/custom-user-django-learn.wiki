@@ -111,4 +111,4 @@ Now go to your settings.py and add the following line of code.
 
 Now you are ready with one CustomUser Model without username.
 
-I'll be soon adding how to use more than one Custom model.
+I'll be soon adding how to use more than one Custom user model.
