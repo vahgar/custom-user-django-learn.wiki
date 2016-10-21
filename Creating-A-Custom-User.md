@@ -1,6 +1,6 @@
 Welcome to the custom-user-django-learn wiki!
 
-This is in order to explain "How to use more Customer Users in django".
+This is in order to explain "How to use Custom Users in django".
 
 First of all in your models.py file create a Custom User By extending django's AbstractBaseUser, We are using going to follow AbstractBaseUser in this one as I do not want to include username field in my model.
 
