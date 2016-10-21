@@ -55,3 +55,6 @@ We will extend BaseUserManager to fill up Our requirement. You can do this in mo
             raise ValueError('Superuser must have is_superuser=True.')
         return self._create_user(email, password, **extra_fields)
 
+Now we will add our NewUserManager to our CustomUser, for that we do:
+
+    objects = NewUserManager()
