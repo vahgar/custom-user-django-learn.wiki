@@ -70,3 +70,17 @@ Your CustomerUser will now look like:
         is_staff = models.BooleanField(default=True)
 
         objects = NewUserManager()
+
+Now we will add USERNAME_FIELD to our CustomUser that will define what attribute will be used in place of username. Here it's email.
+
+    class BaseUSER(AbstractBaseUser, PermissionsMixin):
+
+        email = models.EmailField(unique=True)
+        first_name = models.CharField(max_length=50, null=True, blank=True)
+        last_name = models.CharField(max_length=50, null=True, blank=True)
+        is_active = models.BooleanField(default=True)
+        is_staff = models.BooleanField(default=True)
+
+        objects = NewUserManager()
+
+        USERNAME_FIELD = 'email'
