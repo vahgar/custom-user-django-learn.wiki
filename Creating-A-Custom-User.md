@@ -29,7 +29,7 @@ Read About django's [BaseUserManager](https://github.com/django/django/blob/mast
 
 We will extend BaseUserManager to fill up Our requirement. You can do this in models.py file before defining your CustomUser Model.
 
-    class NewUserManager(BaseUserManager):
+  class NewUserManager(BaseUserManager):
 
     use_in_migrations = True
 
