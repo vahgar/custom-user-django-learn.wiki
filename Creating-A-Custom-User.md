@@ -84,3 +84,25 @@ Now we will add USERNAME_FIELD to our CustomUser that will define what attribute
         objects = NewUserManager()
 
         USERNAME_FIELD = 'email'
+
+Now we will add 2 methods that are required when you log into Admin Panel (Copy & Paste it within CustomUser model)
+
+    class BaseUSER(AbstractBaseUser, PermissionsMixin):
+
+        email = models.EmailField(unique=True)
+        first_name = models.CharField(max_length=50, null=True, blank=True)
+        last_name = models.CharField(max_length=50, null=True, blank=True)
+        is_active = models.BooleanField(default=True)
+        is_staff = models.BooleanField(default=True)
+
+        objects = NewUserManager()
+
+        USERNAME_FIELD = 'email'
+
+        def get_full_name(self):
+          return self.first_name
+
+        def get_short_name(self):
+          return self.first_name
+
+    
