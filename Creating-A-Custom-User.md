@@ -13,3 +13,11 @@ Import the 3 things below in your models.py
     BaseUserManager, AbstractBaseUser, PermissionsMixin
     )
 
+Create your model as per requirement.
+
+    class CustomUser(AbstractBaseUser, PermissionsMixin):
+
+    email = models.EmailField(unique=True)
+    first_name = models.CharField(max_length=30 )
+    last_name = models.CharField(max_length=50, blank=True)
+    is_staff = models.BooleanField(default=True)
