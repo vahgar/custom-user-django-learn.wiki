@@ -58,3 +58,15 @@ We will extend BaseUserManager to fill up Our requirement. You can do this in mo
 Now we will add our NewUserManager to our CustomUser, for that we do:
 
     objects = NewUserManager()
+
+Your CustomerUser will now look like:
+    
+    class BaseUSER(AbstractBaseUser, PermissionsMixin):
+
+    email = models.EmailField(unique=True)
+    first_name = models.CharField(max_length=50, null=True, blank=True)
+    last_name = models.CharField(max_length=50, null=True, blank=True)
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=True)
+
+    objects = NewUserManager()
