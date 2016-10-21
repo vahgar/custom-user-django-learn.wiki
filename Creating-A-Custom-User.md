@@ -105,4 +105,10 @@ Now we will add 2 methods that are required when you log into Admin Panel (Copy 
         def get_short_name(self):
           return self.first_name
 
-    
+Now go to your settings.py and add the following line of code.
+
+    AUTH_USER_MODEL = 'myappname.CustomUser'
+
+Now you are ready with one CustomUser Model without username.
+
+I'll be soon adding how to use more than one Custom model.
