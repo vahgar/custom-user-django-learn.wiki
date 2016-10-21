@@ -61,7 +61,7 @@ Now we will add our NewUserManager to our CustomUser, for that we do:
 
 Your CustomerUser will now look like:
     
-    class BaseUSER(AbstractBaseUser, PermissionsMixin):
+    class CustomUser(AbstractBaseUser, PermissionsMixin):
 
         email = models.EmailField(unique=True)
         first_name = models.CharField(max_length=50, null=True, blank=True)
@@ -73,7 +73,7 @@ Your CustomerUser will now look like:
 
 Now we will add USERNAME_FIELD to our CustomUser that will define what attribute will be used in place of username. Here it's email.
 
-    class BaseUSER(AbstractBaseUser, PermissionsMixin):
+    class CustomUser(AbstractBaseUser, PermissionsMixin):
 
         email = models.EmailField(unique=True)
         first_name = models.CharField(max_length=50, null=True, blank=True)
@@ -87,7 +87,7 @@ Now we will add USERNAME_FIELD to our CustomUser that will define what attribute
 
 Now we will add 2 methods that are required when you log into Admin Panel (Copy & Paste it within CustomUser model)
 
-    class BaseUSER(AbstractBaseUser, PermissionsMixin):
+    class CustomUser(AbstractBaseUser, PermissionsMixin):
 
         email = models.EmailField(unique=True)
         first_name = models.CharField(max_length=50, null=True, blank=True)
